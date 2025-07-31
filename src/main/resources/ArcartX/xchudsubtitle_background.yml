@@ -1,0 +1,27 @@
+#################################################
+#### 配置源自于PokemonBattle方可梦排位插件
+#### 配置作者: XiaoCaoAwA QQ: 2401322882
+#### 接方可梦小插件定制 Arcartx ui 配置
+#### 如不会修改请勿修改该配置！！！！！
+#### 解答各种疑难杂症 QQ群: 966720491
+#################################################
+ui:
+  isHud: true
+  defaultOpen: false
+  level: 1
+controls:
+  自适应:
+    type: adaptive
+    attribute:
+      point: ~middle_center
+      width: 1920
+      height: 1080
+    children:
+      字幕背景:
+        type: texture
+        attribute:
+          y: 380
+          width: 1200
+          height: 50
+          normal: ~0,0,0,125
+          point: ~middle_center
