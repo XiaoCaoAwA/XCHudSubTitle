@@ -22,16 +22,12 @@ public class ArcartXUIManager {
      */
     public void registerAllUIs() {
         try {
-            // 检查 ArcartX 插件是否启用
             if (!Bukkit.getPluginManager().isPluginEnabled("ArcartX")) {
                 plugin.getLogger().warning("ArcartX 插件未找到，跳过 UI 界面注册");
                 return;
             }
-            
-            // 注册字幕背景界面
+
             registerBackgroundUI();
-            
-            // 注册字幕内容界面
             registerCaptionUI();
             
         } catch (Exception e) {

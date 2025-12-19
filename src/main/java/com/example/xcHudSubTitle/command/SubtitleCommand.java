@@ -56,7 +56,7 @@ public class SubtitleCommand implements CommandExecutor, TabCompleter {
 
 
     private void sendHelp(CommandSender sender) {
-        sender.sendMessage("§eXcHudSubTitle 字幕插件帮助:");
+        sender.sendMessage("§bXcHudSubTitle §f字幕插件帮助:");
         sender.sendMessage("§7作者: §fXiaoCaoAwA");
         sender.sendMessage("§a/xchudsub subgroup <玩家ID> <字幕组文件> §f- §7为玩家设置字幕组");
         sender.sendMessage("§a/xchudsub close <玩家ID> §f- §7关闭玩家正在执行的字幕组");
@@ -68,7 +68,6 @@ public class SubtitleCommand implements CommandExecutor, TabCompleter {
         List<String> completions = new ArrayList<>();
 
         if (args.length == 1) {
-            // 第一个参数：子命令
             List<String> subCommands = Arrays.asList("subgroup", "reload", "close");
             for (String subCmd : subCommands) {
                 if (subCmd.toLowerCase().startsWith(args[0].toLowerCase())) {
@@ -76,7 +75,6 @@ public class SubtitleCommand implements CommandExecutor, TabCompleter {
                 }
             }
         } else if (args.length >= 2) {
-            // 委托给对应的命令处理器
             String subCommand = args[0].toLowerCase();
             switch (subCommand) {
                 case "subgroup" -> completions.addAll(subgroupHandler.getTabCompletions(args));

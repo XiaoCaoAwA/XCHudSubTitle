@@ -27,7 +27,6 @@ public class ReloadCommandHandler {
         }
 
         try {
-            // 重载配置文件
             configManager.reloadConfigs();
 
             subtitleManager.clearAllData();

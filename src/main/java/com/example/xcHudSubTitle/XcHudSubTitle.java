@@ -20,33 +20,27 @@ public final class XcHudSubTitle extends JavaPlugin {
     @Override
     public void onEnable() {
 
-        // 检查PlaceholderAPI
         if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             getLogger().severe("PlaceholderAPI 未找到! 插件将被禁用。");
             Bukkit.getPluginManager().disablePlugin(this);
             return;
         }
 
-        // 保存默认资源文件
         saveDefaultResources();
-        
-        // 初始化管理器
+
         configManager = new ConfigManager(this);
         subtitleManager = new SubtitleManager(this, configManager);
         arcartXUIManager = new ArcartXUIManager(this);
-        
-        // 注册PlaceholderAPI扩展
+
         placeholderExpansion = new SubtitlePlaceholder(this, subtitleManager);
         if (!placeholderExpansion.register()) {
             getLogger().warning("PlaceholderAPI 扩展注册失败!");
         }
-        
-        // 注册命令
+
         SubtitleCommand commandExecutor = new SubtitleCommand(this, configManager, subtitleManager);
         Objects.requireNonNull(getCommand("xchudsub")).setExecutor(commandExecutor);
         Objects.requireNonNull(getCommand("xchudsub")).setTabCompleter(commandExecutor);
         printStartupMessage();
-        // 注册 ArcartX UI 界面
         arcartXUIManager.registerAllUIs();
 
         getLogger().info("XcHudSubTitle 插件已启用!");
@@ -55,12 +49,10 @@ public final class XcHudSubTitle extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        // 注销PlaceholderAPI扩展
         if (placeholderExpansion != null) {
             placeholderExpansion.unregister();
         }
-        
-        // 清理数据
+
         if (subtitleManager != null) {
             subtitleManager.clearAllData();
         }
@@ -94,7 +86,6 @@ public final class XcHudSubTitle extends JavaPlugin {
      */
     private void saveDefaultResources() {
         try {
-            // 保存 ArcartX UI 文件
             saveResource("ArcartX/xchudsubtitle_background.yml", false);
             saveResource("ArcartX/xchudsubtitle_caption.yml", false);
         } catch (Exception e) {
@@ -107,8 +98,8 @@ public final class XcHudSubTitle extends JavaPlugin {
         consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢀⣀");
         consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⡧");
         consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⠋⠉⠉⣿⡄");
-        consoleSender.sendMessage("§7[§aXcHudSubTitlee§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣤⣤⣴⣿⣃");
-        consoleSender.sendMessage("§7[§aXcHudSubTitlee§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣀⣀⣤⣶⣿⠿⠿⠛⠛⠛⠛⠉⠛⠛⠛⠿⠿⣿⣶⣦⣤⣤⣤⣤⣀");
+        consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⣤⣤⣴⣿⣃");
+        consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣀⣀⣤⣶⣿⠿⠿⠛⠛⠛⠛⠉⠛⠛⠛⠿⠿⣿⣶⣦⣤⣤⣤⣤⣀");
         consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⠀⣾⣿⣿⡝⠛⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⣿⣿⣿");
         consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⠀⢀⣾⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣧");
         consoleSender.sendMessage("§7[§aXcHudSubTitle§7] §b⠀⠀⠀⠀⠀⢠⣿⠋⠀⠀⠀⠀⢠⣶⣦⠀⠀⢠⣤⣴⣤⡄⠀⠀⢰⣶⣶⠀⠀⠀⠀⠀⠀⠀⠀⢿⣧");

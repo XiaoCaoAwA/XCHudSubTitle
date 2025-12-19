@@ -32,13 +32,11 @@ public class ConfigManager {
      */
     public void loadAllConfigs() {
         subtitleConfigs.clear();
-        
-        // 从resources复制默认配置
+
         if (!new File(subtitleFolder, "default.yml").exists()) {
             plugin.saveResource("HubSubTitle/default.yml", false);
         }
-        
-        // 加载所有yml文件
+
         File[] files = subtitleFolder.listFiles((dir, name) -> name.endsWith(".yml"));
         if (files != null) {
             for (File file : files) {

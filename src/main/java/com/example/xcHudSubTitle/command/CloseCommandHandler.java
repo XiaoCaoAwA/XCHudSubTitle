@@ -29,19 +29,16 @@ public class CloseCommandHandler {
 
         String playerName = args[1];
 
-        // 查找玩家
         Player targetPlayer = Bukkit.getPlayer(playerName);
         if (targetPlayer == null) {
             sender.sendMessage("§c玩家 '" + playerName + "' 不在线或不存在!");
             return true;
         }
 
-        // 检查玩家是否正在执行字幕组
         if (!subtitleManager.isPlayerSubtitleActive(targetPlayer.getUniqueId())) {
             sender.sendMessage("§c玩家 " + targetPlayer.getName() + " 当前没有正在执行的字幕组!");
             return true;
         }
-        // 移除玩家字幕
         subtitleManager.removePlayerSubtitle(targetPlayer.getUniqueId());
         
         sender.sendMessage("§a已成功关闭玩家 " + targetPlayer.getName() + " 的字幕组");
@@ -53,7 +50,6 @@ public class CloseCommandHandler {
         List<String> completions = new ArrayList<>();
         
         if (args.length == 2) {
-            // 第二个参数：在线玩家名
             for (Player player : Bukkit.getOnlinePlayers()) {
                 if (player.getName().toLowerCase().startsWith(args[1].toLowerCase())) {
                     completions.add(player.getName());

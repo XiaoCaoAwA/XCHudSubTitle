@@ -15,16 +15,11 @@ import java.util.Map;
 import java.util.UUID;
 
 public class SubtitleManager {
+
     private final XcHudSubTitle plugin;
     private final ConfigManager configManager;
-    
-    // 存储玩家当前的字幕配置 <玩家UUID, 当前字幕ID>
     private final Map<UUID, Integer> playerCurrentSubtitleId;
-    
-    // 存储玩家当前使用的配置名 <玩家UUID, 配置名>
     private final Map<UUID, String> playerCurrentConfig;
-    
-    // 存储玩家的字幕切换任务 <玩家UUID, 任务>
     private final Map<UUID, BukkitTask> playerTasks;
     
     public SubtitleManager(XcHudSubTitle plugin, ConfigManager configManager) {
@@ -44,27 +39,22 @@ public class SubtitleManager {
         }
         
         UUID playerId = player.getUniqueId();
-        
-        // 检查玩家是否正在执行其他字幕组
+
         if (isPlayerSubtitleActive(playerId)) {
             return false; // 有字幕组正在执行，无法设置新的字幕组
         }
-        
-        // 取消之前的任务
+
         cancelPlayerTask(playerId);
-        
-        // 设置为第一个字幕ID（通常是1）
+
         FileConfiguration config = configManager.getSubtitleConfig(configName);
         if (config != null) {
-            // 获取第一个可用的字幕ID
             for (String key : config.getKeys(false)) {
                 if (config.isConfigurationSection(key)) {
                     try {
                         int subtitleId = Integer.parseInt(key);
                         playerCurrentSubtitleId.put(playerId, subtitleId);
                         playerCurrentConfig.put(playerId, configName);
-                        
-                        // 启动字幕轮播
+
                         startSubtitleRotation(playerId);
                         return true;
                     } catch (NumberFormatException e) {

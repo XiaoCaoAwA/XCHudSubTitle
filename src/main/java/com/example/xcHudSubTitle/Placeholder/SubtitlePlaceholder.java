@@ -42,17 +42,14 @@ public class SubtitlePlaceholder extends PlaceholderExpansion {
             return "";
         }
 
-        // 固定变量: xchudsub_title
         if (params.equals("title")) {
             return subtitleManager.getPlayerCurrentSubtitleText(player.getUniqueId());
         }
-        
-        // 固定变量: xchudsub_time (显示动画时间，毫秒格式)
+
         if (params.equals("time")) {
             return subtitleManager.getPlayerCurrentSubtitleTime(player.getUniqueId());
         }
-        
-        // 固定变量: xchudsub_length (显示字幕字数)
+
         if (params.equals("length")) {
             return subtitleManager.getPlayerCurrentSubtitleLength(player.getUniqueId());
         }
